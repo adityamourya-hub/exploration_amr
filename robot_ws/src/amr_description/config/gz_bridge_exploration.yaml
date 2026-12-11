@@ -1,4 +1,4 @@
-# ros_gz_bridge config for Project 1 (exploration).
+# ros_gz_bridge config for the exploration stack.
 # Here the Gazebo DiffDrive plugin is the odom -> base_footprint TF publisher.
 #
 # Rule of thumb: every topic crossing the Gazebo <-> ROS boundary is listed here explicitly,

@@ -4,7 +4,8 @@
 # bt_navigator and velocity_smoother. No AMCL / map_server: slam_toolbox provides map->odom
 # and the /map topic.
 #
-# Lines marked # TUNED are the ones worth explaining in an interview.
+# Lines marked # TUNED are the ones that differ from Nav2 defaults and were arrived at
+# by experiment, not copied from a tutorial.
 
 bt_navigator:
   ros__parameters:

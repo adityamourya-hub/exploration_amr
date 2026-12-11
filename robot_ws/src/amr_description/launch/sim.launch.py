@@ -1,7 +1,7 @@
 """Bring up Gazebo Harmonic, spawn the AMR, start robot_state_publisher and the ROS<->GZ bridge.
 
-Used by both amr_exploration (Project 1) and amr_fusion (Project 2); they pass a different
-bridge config so that only one node owns the odom -> base_footprint transform.
+Shared by the exploration and EKF-fusion setups (separate repos); they pass a
+different bridge config so that only one node owns the odom -> base_footprint transform.
 
     ros2 launch amr_description sim.launch.py bridge_config:=<path> world:=<path>
 """

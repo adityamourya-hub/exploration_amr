@@ -1,4 +1,4 @@
-# ros_gz_bridge config for Project 2 (EKF fusion).
+# ros_gz_bridge config for the EKF-fusion setup (lidar_imu_sensor repo).
 #
 # Differences from the exploration bridge:
 #   * /model/amr/tf is NOT bridged -> the EKF is the only odom -> base_footprint publisher.

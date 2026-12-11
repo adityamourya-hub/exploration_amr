@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Project 1 dependencies on top of the base workstation (00_common_workstation/setup).
+# Dependencies on top of the base workstation setup (see the workstation repo).
 set -euo pipefail
 cd "$(dirname "$0")/../robot_ws"
 sudo apt install -y ros-jazzy-navigation2 ros-jazzy-nav2-bringup ros-jazzy-slam-toolbox \

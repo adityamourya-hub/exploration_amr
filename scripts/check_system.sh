@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Health check for a running Project 1 bringup: the same checks you would do by hand.
+# Health check for a running bringup: the same checks you would do by hand.
 source /opt/ros/jazzy/setup.bash
 pass() { printf "  \033[32mPASS\033[0m %s\n" "$1"; }
 fail() { printf "  \033[31mFAIL\033[0m %s\n" "$1"; }

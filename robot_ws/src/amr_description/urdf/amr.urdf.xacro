@@ -1,13 +1,13 @@
 <?xml version="1.0"?>
 <!--
-  Differential-drive AMR used by Project 1 (exploration) and Project 2 (EKF fusion).
+  Differential-drive AMR shared by the exploration and EKF-fusion projects.
   Target: ROS 2 Jazzy + Gazebo Harmonic (gz-sim 8).
 
   Frame tree produced by this file (robot_state_publisher):
       base_footprint -> base_link -> {left_wheel_link, right_wheel_link, caster_link, lidar_link, imu_link}
   odom -> base_footprint comes from:
-      Project 1: Gazebo DiffDrive plugin (bridged /model/amr/tf -> /tf)
-      Project 2: robot_localization EKF (DiffDrive TF is NOT bridged, so there is exactly one publisher)
+      exploration: Gazebo DiffDrive plugin (bridged /model/amr/tf -> /tf)
+      EKF fusion: robot_localization EKF (DiffDrive TF is NOT bridged, so there is exactly one publisher)
 -->
 <robot name="amr" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
@@ -245,8 +245,8 @@
       <topic>/joint_states</topic>
     </plugin>
 
-    <!-- Ground-truth pose from the physics engine. Only used to SCORE odometry in Project 2,
-         never fed into any estimator. Its TF goes to a topic we never bridge. -->
+    <!-- Ground-truth pose from the physics engine. Only used to SCORE odometry in the
+         fusion project, never fed into any estimator. Its TF goes to a topic we never bridge. -->
     <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
       <odom_frame>gt_world</odom_frame>
       <robot_base_frame>base_footprint_gt</robot_base_frame>

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Opens the Project 1 terminal layout in tmux. Gazebo and RViz2 open as their own windows.
+# Opens the terminal layout in tmux. Gazebo and RViz2 open as their own windows.
 #   window "sim"    : the full bringup (Gazebo, SLAM, Nav2, explore_lite, monitor, RViz2)
 #   window "watch"  : exploration progress | scan rate | TF check
 #   window "shell"  : free terminal for ros2 topic / node / param commands

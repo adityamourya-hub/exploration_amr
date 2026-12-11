@@ -1,4 +1,4 @@
-"""Project 1: fully autonomous frontier exploration and mapping.
+"""Fully autonomous frontier exploration and mapping.
 
     ros2 launch amr_exploration exploration.launch.py            # GUI + RViz
     ros2 launch amr_exploration exploration.launch.py headless:=true rviz:=false
