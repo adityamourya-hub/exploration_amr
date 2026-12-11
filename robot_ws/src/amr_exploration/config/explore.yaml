@@ -1,0 +1,25 @@
+# explore_lite (m-explore-ros2) - greedy frontier exploration.
+#
+# How it picks the next goal: every 1/planner_frequency s it finds frontiers in the costmap and
+# scores each one:
+#     cost = potential_scale * distance_to_robot
+#          + orientation_scale * heading_change        (0 here: diff drive turns in place)
+#          - gain_scale * frontier_size
+# The lowest-cost frontier becomes a NavigateToPose goal for Nav2. If the robot makes no progress
+# for progress_timeout seconds, that frontier is blacklisted.
+explore_node:
+  ros__parameters:
+    robot_base_frame: base_footprint
+    # Read the Nav2 GLOBAL costmap instead of the raw /map: frontier centroids that sit inside
+    # inflated space get a high cost, so goals are not placed hugging a wall.
+    costmap_topic: /global_costmap/costmap
+    costmap_updates_topic: /global_costmap/costmap_updates
+    visualize: true                 # publishes explore/frontiers markers for RViz
+    planner_frequency: 0.25         # re-plan every 4 s
+    progress_timeout: 30.0          # blacklist a frontier after 30 s without progress
+    potential_scale: 3.0
+    orientation_scale: 0.0
+    gain_scale: 1.0
+    transform_tolerance: 0.3
+    min_frontier_size: 0.5          # metres; smaller frontiers are scan noise around clutter
+    return_to_init: true            # drive back to the start pose when done

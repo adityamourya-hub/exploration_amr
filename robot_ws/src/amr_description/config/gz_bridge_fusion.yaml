@@ -1,0 +1,54 @@
+# ros_gz_bridge config for Project 2 (EKF fusion).
+#
+# Differences from the exploration bridge:
+#   * /model/amr/tf is NOT bridged -> the EKF is the only odom -> base_footprint publisher.
+#     Two publishers of the same transform = the robot "teleports" between them in RViz.
+#   * Raw wheel odometry goes to /wheel/odom_raw so the slip injector can sit in between.
+#   * Ground truth is bridged only for scoring (never fed to the filter).
+#   * IMU goes to /imu/data_raw; covariance_relay fills in covariances (only where they are
+#     zero) and republishes /imu/data.
+#     Why: gz.msgs.Odometry has no covariance field, so bridged odometry arrives with an
+#     all-zero covariance. robot_localization clamps zero to a tiny epsilon and then treats
+#     that sensor as near-perfect, which drowns out every other input.
+
+- ros_topic_name: "/clock"
+  gz_topic_name: "/clock"
+  ros_type_name: "rosgraph_msgs/msg/Clock"
+  gz_type_name: "gz.msgs.Clock"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/scan"
+  gz_topic_name: "/scan"
+  ros_type_name: "sensor_msgs/msg/LaserScan"
+  gz_type_name: "gz.msgs.LaserScan"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/imu/data_raw"
+  gz_topic_name: "/imu"
+  ros_type_name: "sensor_msgs/msg/Imu"
+  gz_type_name: "gz.msgs.IMU"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/wheel/odom_raw"
+  gz_topic_name: "/model/amr/odometry"
+  ros_type_name: "nav_msgs/msg/Odometry"
+  gz_type_name: "gz.msgs.Odometry"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/ground_truth/odom"
+  gz_topic_name: "/model/amr/ground_truth"
+  ros_type_name: "nav_msgs/msg/Odometry"
+  gz_type_name: "gz.msgs.Odometry"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/joint_states"
+  gz_topic_name: "/joint_states"
+  ros_type_name: "sensor_msgs/msg/JointState"
+  gz_type_name: "gz.msgs.Model"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/cmd_vel"
+  gz_topic_name: "/cmd_vel"
+  ros_type_name: "geometry_msgs/msg/Twist"
+  gz_type_name: "gz.msgs.Twist"
+  direction: ROS_TO_GZ
