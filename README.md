@@ -4,7 +4,34 @@ A ROS 2 robot that explores an unknown environment on its own: it builds a map w
 
 Everything runs in simulation (Gazebo Harmonic + RViz2), so there's no hardware to set up. It's a full autonomy stack: **slam_toolbox → Nav2 → explore_lite → custom completion monitor**.
 
-![Workstation screen](docs/screen_layout.png)
+## Demo: the exploration logic running end to end
+
+![Exploration run](docs/demo/exploration.gif)
+
+This animation is a real run of `demo/explore_sim.py` on 2026-12-12. It is a **lightweight 2D
+Python simulation, not Gazebo**: it loads every box from this repo's
+`cluttered_warehouse.sdf`, ray-casts the URDF's 360-beam 8 m LiDAR from the default spawn pose,
+and lets the repo's own `frontier_utils.analyze_map()` and `CompletionTracker` (with the
+launch-file parameters) choose frontiers and decide when to stop. Goals are scored with the
+`explore.yaml` weights. Mapping assumes perfect odometry and paths come from grid A*, standing in
+for slam_toolbox and Nav2.
+
+In this run the robot visited 18 frontiers over 48 m of driving. At t = 164 s the completion
+monitor declared the map finished (no frontier ≥ 0.5 m left), with 100 % of the obstacle-free
+floor mapped. Orange = frontier cells, blue = path, red cross = current goal.
+
+| Final map | Unit tests + run log |
+|---|---|
+| ![Final map](docs/demo/exploration_final.png) | ![Run log](docs/demo/run_log.png) |
+
+Reproduce with `pip install numpy scipy opencv-python pillow && python3 demo/explore_sim.py`.
+
+<!-- Gazebo slot: add a screen recording of `scripts/start_workstation.sh` (Gazebo + RViz2 +
+     explore_lite) and the saved map (docs/demo/gazebo_run.gif, docs/demo/saved_map.png) here. -->
+
+The picture below is a drawn **illustration** of the intended workstation layout, not a screenshot:
+
+![Workstation screen (illustration)](docs/screen_layout.png)
 
 ## What it does
 
