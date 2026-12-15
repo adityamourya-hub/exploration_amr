@@ -1,5 +1,10 @@
 # Autonomous Frontier-Exploration & Mapping AMR
 
+<!-- portfolio-context -->
+**Research track — Control.** Autonomous mapping and navigation as a reference robotics application. [Research index](https://github.com/adityamourya-hub).
+<!-- /portfolio-context -->
+
+
 A ROS 2 robot that explores an unknown environment on its own: it builds a map with SLAM, picks the nearest frontier of unexplored space, navigates there while avoiding obstacles, and keeps going until the map is complete — then saves the result.
 
 Everything runs in simulation (Gazebo Harmonic + RViz2), so there's no hardware to set up. It's a full autonomy stack: **slam_toolbox → Nav2 → explore_lite → custom completion monitor**.
